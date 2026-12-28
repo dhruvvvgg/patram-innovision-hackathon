@@ -1,0 +1,871 @@
+{
+  "workflow": "BidWise 1.6 | FSSAI 7592509",
+  "ranAt": "2026-12-28T17:28:18.821Z",
+  "decision": {
+    "outcome": {
+      "status": "reject",
+      "title": "Does not pass",
+      "summary": "1 of 40 checks failed: Certificate submission is within the two-day window when dates are comparable equals true."
+    },
+    "rules": [
+      {
+        "id": "source_linked",
+        "label": "Issuer, scope, bid reference and amendment rule agree equals true",
+        "status": "pass",
+        "detail": "Issuer, scope, bid reference and amendment rule agree is true."
+      },
+      {
+        "id": "experience_evidence",
+        "label": "There is sufficient linked evidence to assess experience equals true",
+        "status": "pass",
+        "detail": "There is sufficient linked evidence to assess experience is true."
+      },
+      {
+        "id": "experience_threshold",
+        "label": "At least one amended experience route is supported when assessable equals true",
+        "status": "pass",
+        "detail": "At least one amended experience route is supported when assessable is true."
+      },
+      {
+        "id": "turnover_evidence",
+        "label": "Three distinct financial years can be compared with the published minimum equals true",
+        "status": "pass",
+        "detail": "Three distinct financial years can be compared with the published minimum is true."
+      },
+      {
+        "id": "turnover_threshold",
+        "label": "The three-year average meets the published minimum when assessable equals true",
+        "status": "pass",
+        "detail": "The three-year average meets the published minimum when assessable is true."
+      },
+      {
+        "id": "inspection_link",
+        "label": "Evidence belongs to the same bidder and bid, and source clauses were read equals true",
+        "status": "pass",
+        "detail": "Evidence belongs to the same bidder and bid, and source clauses were read is true."
+      },
+      {
+        "id": "certificate_present",
+        "label": "Evidence available for the bidder’s certified FSSAI site inspection equals true",
+        "status": "pass",
+        "detail": "Evidence available for the bidder’s certified FSSAI site inspection is true."
+      },
+      {
+        "id": "certificate_match",
+        "label": "No explicit contradiction for the bidder’s certified FSSAI site inspection equals true",
+        "status": "pass",
+        "detail": "No explicit contradiction for the bidder’s certified FSSAI site inspection is true."
+      },
+      {
+        "id": "attendance_present",
+        "label": "Evidence available for recorded attendance and inspection equals true",
+        "status": "pass",
+        "detail": "Evidence available for recorded attendance and inspection is true."
+      },
+      {
+        "id": "attendance_match",
+        "label": "No explicit contradiction for recorded attendance and inspection equals true",
+        "status": "pass",
+        "detail": "No explicit contradiction for recorded attendance and inspection is true."
+      },
+      {
+        "id": "inspection_dates",
+        "label": "Meeting and certificate submission dates are readable and comparable equals true",
+        "status": "pass",
+        "detail": "Meeting and certificate submission dates are readable and comparable is true."
+      },
+      {
+        "id": "inspection_deadline",
+        "label": "Certificate submission is within the two-day window when dates are comparable equals true",
+        "status": "fail",
+        "detail": "Certificate submission is within the two-day window when dates are comparable is false, not true."
+      },
+      {
+        "id": "technical_link",
+        "label": "Evidence belongs to the same bidder and bid, and source clauses were read equals true",
+        "status": "pass",
+        "detail": "Evidence belongs to the same bidder and bid, and source clauses were read is true."
+      },
+      {
+        "id": "iso_present",
+        "label": "Evidence available for a valid ISO certificate issued to this bidder equals true",
+        "status": "pass",
+        "detail": "Evidence available for a valid ISO certificate issued to this bidder is true."
+      },
+      {
+        "id": "iso_match",
+        "label": "No explicit contradiction for a valid ISO certificate issued to this bidder equals true",
+        "status": "pass",
+        "detail": "No explicit contradiction for a valid ISO certificate issued to this bidder is true."
+      },
+      {
+        "id": "esic_present",
+        "label": "Evidence available for the bidder’s ESIC registration and latest paid ESIC challan equals true",
+        "status": "pass",
+        "detail": "Evidence available for the bidder’s ESIC registration and latest paid ESIC challan is true."
+      },
+      {
+        "id": "esic_match",
+        "label": "No explicit contradiction for the bidder’s ESIC registration and latest paid ESIC challan equals true",
+        "status": "pass",
+        "detail": "No explicit contradiction for the bidder’s ESIC registration and latest paid ESIC challan is true."
+      },
+      {
+        "id": "epf_present",
+        "label": "Evidence available for the bidder’s EPF registration and latest paid EPF challan equals true",
+        "status": "pass",
+        "detail": "Evidence available for the bidder’s EPF registration and latest paid EPF challan is true."
+      },
+      {
+        "id": "epf_match",
+        "label": "No explicit contradiction for the bidder’s EPF registration and latest paid EPF challan equals true",
+        "status": "pass",
+        "detail": "No explicit contradiction for the bidder’s EPF registration and latest paid EPF challan is true."
+      },
+      {
+        "id": "gst_present",
+        "label": "Evidence available for the bidder’s GST registration and latest paid GST challan equals true",
+        "status": "pass",
+        "detail": "Evidence available for the bidder’s GST registration and latest paid GST challan is true."
+      },
+      {
+        "id": "gst_match",
+        "label": "No explicit contradiction for the bidder’s GST registration and latest paid GST challan equals true",
+        "status": "pass",
+        "detail": "No explicit contradiction for the bidder’s GST registration and latest paid GST challan is true."
+      },
+      {
+        "id": "electrical_licence_present",
+        "label": "Evidence available for a current electrical licence for this bidder issued by the Delhi government equals true",
+        "status": "pass",
+        "detail": "Evidence available for a current electrical licence for this bidder issued by the Delhi government is true."
+      },
+      {
+        "id": "electrical_licence_match",
+        "label": "No explicit contradiction for a current electrical licence for this bidder issued by the Delhi government equals true",
+        "status": "pass",
+        "detail": "No explicit contradiction for a current electrical licence for this bidder issued by the Delhi government is true."
+      },
+      {
+        "id": "ca_net_worth_present",
+        "label": "Evidence available for the bidder’s CA turnover and net worth certificate with both items evident equals true",
+        "status": "pass",
+        "detail": "Evidence available for the bidder’s CA turnover and net worth certificate with both items evident is true."
+      },
+      {
+        "id": "ca_net_worth_match",
+        "label": "No explicit contradiction for the bidder’s CA turnover and net worth certificate with both items evident equals true",
+        "status": "pass",
+        "detail": "No explicit contradiction for the bidder’s CA turnover and net worth certificate with both items evident is true."
+      },
+      {
+        "id": "financial_statements_present",
+        "label": "Evidence available for the CA-certified five-year financial schedule covering FY 2020–21 through 2024–25 with both standalone and consolidated statements as listed under Financial Details equals true",
+        "status": "pass",
+        "detail": "Evidence available for the CA-certified five-year financial schedule covering FY 2020–21 through 2024–25 with both standalone and consolidated statements as listed under Financial Details is true."
+      },
+      {
+        "id": "financial_statements_match",
+        "label": "No explicit contradiction for the CA-certified five-year financial schedule covering FY 2020–21 through 2024–25 with both standalone and consolidated statements as listed under Financial Details equals true",
+        "status": "pass",
+        "detail": "No explicit contradiction for the CA-certified five-year financial schedule covering FY 2020–21 through 2024–25 with both standalone and consolidated statements as listed under Financial Details is true."
+      },
+      {
+        "id": "oem_support_present",
+        "label": "Evidence available for an OEM-issued technical support certificate for fire alarms that identifies this bidder equals true",
+        "status": "pass",
+        "detail": "Evidence available for an OEM-issued technical support certificate for fire alarms that identifies this bidder is true."
+      },
+      {
+        "id": "oem_support_match",
+        "label": "No explicit contradiction for an OEM-issued technical support certificate for fire alarms that identifies this bidder equals true",
+        "status": "pass",
+        "detail": "No explicit contradiction for an OEM-issued technical support certificate for fire alarms that identifies this bidder is true."
+      },
+      {
+        "id": "submission_link",
+        "label": "Evidence belongs to the same bidder and bid, and source clauses were read equals true",
+        "status": "pass",
+        "detail": "Evidence belongs to the same bidder and bid, and source clauses were read is true."
+      },
+      {
+        "id": "solvency_present",
+        "label": "Evidence available for the signed bidder undertaking on letterhead that it holds a valid solvency certificate or bank financial credibility evidence equals true",
+        "status": "pass",
+        "detail": "Evidence available for the signed bidder undertaking on letterhead that it holds a valid solvency certificate or bank financial credibility evidence is true."
+      },
+      {
+        "id": "solvency_match",
+        "label": "No explicit contradiction for the signed bidder undertaking on letterhead that it holds a valid solvency certificate or bank financial credibility evidence equals true",
+        "status": "pass",
+        "detail": "No explicit contradiction for the signed bidder undertaking on letterhead that it holds a valid solvency certificate or bank financial credibility evidence is true."
+      },
+      {
+        "id": "non_blacklisting_present",
+        "label": "Evidence available for the signed bidder undertaking on letterhead stating it has not been blacklisted, debarred or suspended equals true",
+        "status": "pass",
+        "detail": "Evidence available for the signed bidder undertaking on letterhead stating it has not been blacklisted, debarred or suspended is true."
+      },
+      {
+        "id": "non_blacklisting_match",
+        "label": "No explicit contradiction for the signed bidder undertaking on letterhead stating it has not been blacklisted, debarred or suspended equals true",
+        "status": "pass",
+        "detail": "No explicit contradiction for the signed bidder undertaking on letterhead stating it has not been blacklisted, debarred or suspended is true."
+      },
+      {
+        "id": "integrity_pact_present",
+        "label": "Evidence available for a signed integrity pact identifying this bid and this bidder equals true",
+        "status": "pass",
+        "detail": "Evidence available for a signed integrity pact identifying this bid and this bidder is true."
+      },
+      {
+        "id": "integrity_pact_match",
+        "label": "No explicit contradiction for a signed integrity pact identifying this bid and this bidder equals true",
+        "status": "pass",
+        "detail": "No explicit contradiction for a signed integrity pact identifying this bid and this bidder is true."
+      },
+      {
+        "id": "office_proof_present",
+        "label": "Evidence available for evidence of an established permanent Delhi/NCR office tied to the bidder equals true",
+        "status": "pass",
+        "detail": "Evidence available for evidence of an established permanent Delhi/NCR office tied to the bidder is true."
+      },
+      {
+        "id": "office_proof_match",
+        "label": "No explicit contradiction for evidence of an established permanent Delhi/NCR office tied to the bidder equals true",
+        "status": "pass",
+        "detail": "No explicit contradiction for evidence of an established permanent Delhi/NCR office tied to the bidder is true."
+      },
+      {
+        "id": "signed_tender_present",
+        "label": "Evidence available for the bidder signature and stamp on a tender and ATC endorsement for this bid equals true",
+        "status": "pass",
+        "detail": "Evidence available for the bidder signature and stamp on a tender and ATC endorsement for this bid is true."
+      },
+      {
+        "id": "signed_tender_match",
+        "label": "No explicit contradiction for the bidder signature and stamp on a tender and ATC endorsement for this bid equals true",
+        "status": "pass",
+        "detail": "No explicit contradiction for the bidder signature and stamp on a tender and ATC endorsement for this bid is true."
+      }
+    ],
+    "figures": [
+      {
+        "label": "Issuer, scope, bid reference and amendment rule agree",
+        "value": "true"
+      },
+      {
+        "label": "There is sufficient linked evidence to assess experience",
+        "value": "true"
+      },
+      {
+        "label": "At least one amended experience route is supported when assessable",
+        "value": "true"
+      },
+      {
+        "label": "Three distinct financial years can be compared with the published minimum",
+        "value": "true"
+      },
+      {
+        "label": "The three-year average meets the published minimum when assessable",
+        "value": "true"
+      },
+      {
+        "label": "Evidence belongs to the same bidder and bid, and source clauses were read",
+        "value": "true"
+      },
+      {
+        "label": "Evidence available for the bidder’s certified FSSAI site inspection",
+        "value": "true"
+      },
+      {
+        "label": "No explicit contradiction for the bidder’s certified FSSAI site inspection",
+        "value": "true"
+      },
+      {
+        "label": "Evidence available for recorded attendance and inspection",
+        "value": "true"
+      },
+      {
+        "label": "No explicit contradiction for recorded attendance and inspection",
+        "value": "true"
+      },
+      {
+        "label": "Meeting and certificate submission dates are readable and comparable",
+        "value": "true"
+      },
+      {
+        "label": "Certificate submission is within the two-day window when dates are comparable",
+        "value": "false"
+      },
+      {
+        "label": "Evidence available for a valid ISO certificate issued to this bidder",
+        "value": "true"
+      },
+      {
+        "label": "No explicit contradiction for a valid ISO certificate issued to this bidder",
+        "value": "true"
+      },
+      {
+        "label": "Evidence available for the bidder’s ESIC registration and latest paid ESIC challan",
+        "value": "true"
+      },
+      {
+        "label": "No explicit contradiction for the bidder’s ESIC registration and latest paid ESIC challan",
+        "value": "true"
+      },
+      {
+        "label": "Evidence available for the bidder’s EPF registration and latest paid EPF challan",
+        "value": "true"
+      },
+      {
+        "label": "No explicit contradiction for the bidder’s EPF registration and latest paid EPF challan",
+        "value": "true"
+      },
+      {
+        "label": "Evidence available for the bidder’s GST registration and latest paid GST challan",
+        "value": "true"
+      },
+      {
+        "label": "No explicit contradiction for the bidder’s GST registration and latest paid GST challan",
+        "value": "true"
+      },
+      {
+        "label": "Evidence available for a current electrical licence for this bidder issued by the Delhi government",
+        "value": "true"
+      },
+      {
+        "label": "No explicit contradiction for a current electrical licence for this bidder issued by the Delhi government",
+        "value": "true"
+      },
+      {
+        "label": "Evidence available for the bidder’s CA turnover and net worth certificate with both items evident",
+        "value": "true"
+      },
+      {
+        "label": "No explicit contradiction for the bidder’s CA turnover and net worth certificate with both items evident",
+        "value": "true"
+      },
+      {
+        "label": "Evidence available for the CA-certified five-year financial schedule covering FY 2020–21 through 2024–25 with both standalone and consolidated statements as listed under Financial Details",
+        "value": "true"
+      },
+      {
+        "label": "No explicit contradiction for the CA-certified five-year financial schedule covering FY 2020–21 through 2024–25 with both standalone and consolidated statements as listed under Financial Details",
+        "value": "true"
+      },
+      {
+        "label": "Evidence available for an OEM-issued technical support certificate for fire alarms that identifies this bidder",
+        "value": "true"
+      },
+      {
+        "label": "No explicit contradiction for an OEM-issued technical support certificate for fire alarms that identifies this bidder",
+        "value": "true"
+      },
+      {
+        "label": "Evidence available for the signed bidder undertaking on letterhead that it holds a valid solvency certificate or bank financial credibility evidence",
+        "value": "true"
+      },
+      {
+        "label": "No explicit contradiction for the signed bidder undertaking on letterhead that it holds a valid solvency certificate or bank financial credibility evidence",
+        "value": "true"
+      },
+      {
+        "label": "Evidence available for the signed bidder undertaking on letterhead stating it has not been blacklisted, debarred or suspended",
+        "value": "true"
+      },
+      {
+        "label": "No explicit contradiction for the signed bidder undertaking on letterhead stating it has not been blacklisted, debarred or suspended",
+        "value": "true"
+      },
+      {
+        "label": "Evidence available for a signed integrity pact identifying this bid and this bidder",
+        "value": "true"
+      },
+      {
+        "label": "No explicit contradiction for a signed integrity pact identifying this bid and this bidder",
+        "value": "true"
+      },
+      {
+        "label": "Evidence available for evidence of an established permanent Delhi/NCR office tied to the bidder",
+        "value": "true"
+      },
+      {
+        "label": "No explicit contradiction for evidence of an established permanent Delhi/NCR office tied to the bidder",
+        "value": "true"
+      },
+      {
+        "label": "Evidence available for the bidder signature and stamp on a tender and ATC endorsement for this bid",
+        "value": "true"
+      },
+      {
+        "label": "No explicit contradiction for the bidder signature and stamp on a tender and ATC endorsement for this bid",
+        "value": "true"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "notice",
+      "title": "Original tender notice",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "corrigendum",
+      "title": "Issuer corrigendum",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "records",
+      "title": "Bidder evidence packet",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "inspection_packet",
+      "title": "Site certificate and submission acknowledgement",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "technical_packet",
+      "title": "Technical and statutory evidence",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "submission_packet",
+      "title": "Declarations and signed submission copy",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "base",
+      "title": "Read original conditions",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "scope": "FSSAI_FIRE",
+        "turnover_min": 8400000,
+        "original_requirement": "Minimum 3 similar Contract details for last 05 years (with copies of work orders & completion certificates)",
+        "clause_pattern_code": "aligned"
+      },
+      "text": "{\"scope\": \"FSSAI_FIRE\", \"turnover_min\": 8400000, \"original_requirement\": \"Minimum 3 similar Contract details for last 05 years (with copies of work orders & completion certificates)\", \"clause_pattern_code\": \"aligned\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "amendment",
+      "title": "Read governing amendment",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "bid_reference": "7592509",
+        "scope": "FSSAI_FIRE",
+        "rule": "THREE40_TWO60_ONE80",
+        "amended_requirement": "Credentials of Bidder, Point 6"
+      },
+      "text": "{\"bid_reference\": \"7592509\", \"scope\": \"FSSAI_FIRE\", \"rule\": \"THREE40_TWO60_ONE80\", \"amended_requirement\": \"Credentials of Bidder, Point 6\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "scope_pages",
+      "title": "Read the technical and submission clauses",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "technical_list": "present",
+        "inspection_limit": 2,
+        "submission_terms": "present"
+      },
+      "text": "{\"technical_list\": \"present\", \"inspection_limit\": 2, \"submission_terms\": \"present\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "bidder",
+      "title": "Link bidder, estimate and register scope",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "bid_reference": "7592509",
+        "estimate": 10000000,
+        "bidder_name": "Northline Maintenance Example",
+        "register_scope_code": "WO-232"
+      },
+      "text": "{\"bid_reference\": \"7592509\", \"estimate\": 10000000, \"bidder_name\": \"Northline Maintenance Example\", \"register_scope_code\": \"WO-232\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "works",
+      "title": "Reconcile work and completion records",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "work_1_status": "supported",
+        "work_1_ref": "WO232",
+        "work_1_value": 8700000,
+        "work_2_status": "absent",
+        "work_2_ref": null,
+        "work_2_value": null,
+        "work_3_status": "absent",
+        "work_3_ref": null,
+        "work_3_value": null
+      },
+      "text": "{\"work_1_status\": \"supported\", \"work_1_ref\": \"WO232\", \"work_1_value\": 8700000, \"work_2_status\": \"absent\", \"work_2_ref\": null, \"work_2_value\": null, \"work_3_status\": \"absent\", \"work_3_ref\": null, \"work_3_value\": null}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "inspection_evidence",
+      "title": "Identify site, attendance and certificate",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "bidder_name": "Northline Maintenance Example",
+        "bid_reference": "7592509",
+        "certificate": "supported",
+        "attendance": "supported"
+      },
+      "text": "{\"bidder_name\": \"Northline Maintenance Example\", \"bid_reference\": \"7592509\", \"certificate\": \"supported\", \"attendance\": \"supported\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "technical_evidence",
+      "title": "Read registrations, challans and licence",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "bidder_name": "Northline Maintenance Example",
+        "bid_reference": "7592509",
+        "iso": "supported",
+        "esic": "supported",
+        "epf": "supported",
+        "gst": "supported",
+        "electrical_licence": "supported"
+      },
+      "text": "{\"bidder_name\": \"Northline Maintenance Example\", \"bid_reference\": \"7592509\", \"iso\": \"supported\", \"esic\": \"supported\", \"epf\": \"supported\", \"gst\": \"supported\", \"electrical_licence\": \"supported\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "submission_evidence",
+      "title": "Read undertakings and integrity pact",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "bidder_name": "Northline Maintenance Example",
+        "bid_reference": "7592509",
+        "solvency": "supported",
+        "non_blacklisting": "supported",
+        "integrity_pact": "supported"
+      },
+      "text": "{\"bidder_name\": \"Northline Maintenance Example\", \"bid_reference\": \"7592509\", \"solvency\": \"supported\", \"non_blacklisting\": \"supported\", \"integrity_pact\": \"supported\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "finance",
+      "title": "Read three annual turnover figures",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "turnover_status": "complete",
+        "turnover_1": 9000000,
+        "turnover_2": 8900000,
+        "turnover_3": 8800000
+      },
+      "text": "{\"turnover_status\": \"complete\", \"turnover_1\": 9000000, \"turnover_2\": 8900000, \"turnover_3\": 8800000}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "support",
+      "title": "Read CA schedules and manufacturer support",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "ca_net_worth": "supported",
+        "financial_statements": "supported",
+        "oem_support": "supported"
+      },
+      "text": "{\"ca_net_worth\": \"supported\", \"financial_statements\": \"supported\", \"oem_support\": \"supported\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "dates",
+      "title": "Compare meeting and acknowledgement dates",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "same_month": "yes",
+        "meeting_day": 6,
+        "submission_day": 10,
+        "date_evidence": "Pre-bid meeting date: 06 July 2026; Acknowledged submission date: 10 July 2026"
+      },
+      "text": "{\"same_month\": \"yes\", \"meeting_day\": 6, \"submission_day\": 10, \"date_evidence\": \"Pre-bid meeting date: 06 July 2026; Acknowledged submission date: 10 July 2026\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "receipt_read",
+      "title": "Independently read receipt date",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "visible_day": 10
+      },
+      "text": "{\"visible_day\": 10}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "office",
+      "title": "Read office proof and ATC endorsement",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "office_proof": "supported",
+        "signed_tender": "supported"
+      },
+      "text": "{\"office_proof\": \"supported\", \"signed_tender\": \"supported\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "source",
+      "title": "01 | Resolve conflicting tender clauses",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "source_linked": true
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "workscope",
+      "title": "02 | Validate register and estimate",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "experience_evidence": true
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "routes",
+      "title": "03 | Test distinct 40 / 60 / 80 routes",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "experience_threshold": true
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "years",
+      "title": "04 | Confirm fiscal years and minimum",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "turnover_evidence": true
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "average",
+      "title": "05 | Compare average turnover",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "turnover_threshold": true
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "inspectionlink",
+      "title": "06 | Link inspection",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "inspection_link": true
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "inspection4",
+      "title": "07 | Site and attendance",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "certificate_present": true,
+        "certificate_match": true,
+        "attendance_present": true,
+        "attendance_match": true
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "inspection2",
+      "title": "08 | Receipt deadline",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "inspection_dates": true,
+        "inspection_deadline": false
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "technicallink",
+      "title": "09 | Link technical file",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "technical_link": true
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "technical8",
+      "title": "10 | ISO and paid challans",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "iso_present": true,
+        "iso_match": true,
+        "esic_present": true,
+        "esic_match": true,
+        "epf_present": true,
+        "epf_match": true,
+        "gst_present": true,
+        "gst_match": true
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "technical2",
+      "title": "11 | Delhi electrical licence",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "electrical_licence_present": true,
+        "electrical_licence_match": true
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "technical6",
+      "title": "12 | CA and OEM evidence",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "ca_net_worth_present": true,
+        "ca_net_worth_match": true,
+        "financial_statements_present": true,
+        "financial_statements_match": true,
+        "oem_support_present": true,
+        "oem_support_match": true
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "submissionlink",
+      "title": "13 | Link declarations",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "submission_link": true
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "submission6",
+      "title": "14 | Signed undertakings",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "solvency_present": true,
+        "solvency_match": true,
+        "non_blacklisting_present": true,
+        "non_blacklisting_match": true,
+        "integrity_pact_present": true,
+        "integrity_pact_match": true
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "submission4",
+      "title": "15 | Office proof and signed ATC",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "office_proof_present": true,
+        "office_proof_match": true,
+        "signed_tender_present": true,
+        "signed_tender_match": true
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    }
+  ]
+}

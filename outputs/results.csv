@@ -1,0 +1,20 @@
+version,case,expected,actual,match,failed_or_flagged_checks,export
+1.5,01,approve,approve,True,,cases/01/result.json
+1.5,02,reject,reject,True,turnover_threshold,cases/02/result.json
+1.5,03,refer,approve,False,,cases/03/result-unexpected-v1.5.json
+1.6,03,refer,refer,True,inspection_dates,cases/03/result.json
+1.5,04,approve,refer,False,experience_evidence,cases/04/result-unexpected-v1.5.json
+1.6,04,approve,approve,True,,cases/04/result-earlier-v1.6.json
+Final,04,approve,approve,True,,cases/04/result.json
+1.5,05,reject,reject,True,electrical_licence_match,cases/05/result.json
+1.6,06,refer,refer,True,"ca_net_worth_present, ca_net_worth_match, financial_statements_present, financial_statements_match, oem_support_present, oem_support_match",cases/06/result.json
+1.6,07,approve,approve,True,,cases/07/result.json
+1.6,08,reject,reject,True,inspection_deadline,cases/08/result.json
+1.6,09,refer,refer,True,submission_link,cases/09/result.json
+1.6,10,approve,approve,True,,cases/10/result.json
+1.6,11,reject,refer,False,"experience_evidence, experience_threshold",cases/11/result-unexpected-v1.6.json
+Final,11,reject,reject,True,"experience_evidence, experience_threshold, duplicate_supported_work",cases/11/result.json
+1.6,12,refer,refer,True,"source_linked, experience_evidence, turnover_evidence, inspection_link, technical_link, submission_link",cases/12/result.json
+1.6,13,approve,approve,True,,cases/13/result.json
+1.6,14,reject,reject,True,"inspection_deadline, electrical_licence_match",cases/14/result.json
+1.6,15,refer,refer,True,"inspection_dates, inspection_deadline",cases/15/result.json

@@ -1,0 +1,3 @@
+Upload files 1 through 6 in slot order. Use the workflow listed in the root README for the run you want to reproduce. Results JSONs sit alongside each case's six input files. For consecutive cases, the Run-sheet lists the slots to replace if the previous inputs remain attached.
+
+Public issuer material comes from FSSAI CorrgATC_4352743.pdf pages 1–4 and the GeM 7176682-C8 header excerpt used in Case 12. All bidder records are synthetic. The estimate and cutoff are illustrative. Expected outcomes apply to the scoped preflight. Review means the workflow needs more evidence or a person to resolve it.

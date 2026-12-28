@@ -1,0 +1,1288 @@
+{
+  "id": "bidwise-7592509-v1-7",
+  "name": "BidWise | FSSAI 7592509",
+  "version": 2,
+  "blocks": [
+    {
+      "id": "notice",
+      "title": "Original tender notice",
+      "type": "document",
+      "expected": "Original tender notice",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "notice",
+      "after": []
+    },
+    {
+      "id": "corrigendum",
+      "title": "Issuer corrigendum",
+      "type": "document",
+      "expected": "Issuer corrigendum",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "corrigendum",
+      "after": []
+    },
+    {
+      "id": "records",
+      "title": "Bidder evidence packet",
+      "type": "document",
+      "expected": "Bidder evidence packet",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "records",
+      "after": []
+    },
+    {
+      "id": "inspection_packet",
+      "title": "Site certificate and submission acknowledgement",
+      "type": "document",
+      "expected": "Site certificate and submission acknowledgement",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "inspection_packet",
+      "after": []
+    },
+    {
+      "id": "technical_packet",
+      "title": "Technical and statutory evidence",
+      "type": "document",
+      "expected": "Technical and statutory evidence",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "technical_packet",
+      "after": []
+    },
+    {
+      "id": "submission_packet",
+      "title": "Declarations and signed submission copy",
+      "type": "document",
+      "expected": "Declarations and signed submission copy",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "submission_packet",
+      "after": []
+    },
+    {
+      "id": "base",
+      "title": "Read original conditions",
+      "type": "extract",
+      "doc": "notice",
+      "fields": [
+        {
+          "key": "scope",
+          "hint": "Return FSSAI_FIRE only when the notice is issued by FSSAI for a CAMC of the existing firefighting system at FDA Bhawan, New Delhi. Otherwise return unknown.",
+          "kind": "str"
+        },
+        {
+          "key": "turnover_min",
+          "hint": "Read the minimum average annual turnover in Qualification of the Bidder point 1. Return a number in INR rupees. One lakh is 100000 rupees and one crore is 10000000 rupees. Leave unreadable or absent amounts empty.",
+          "kind": "money"
+        },
+        {
+          "key": "original_requirement",
+          "hint": "Read the old works requirement in Credentials of Bidder point 6, preserving its reference.",
+          "kind": "str"
+        },
+        {
+          "key": "clause_pattern_code",
+          "hint": "Output exactly aligned or unknown. Use aligned if Qualification 2 has 3x40%, 2x60%, 1x80% alternatives and Credentials 6 requires minimum 3. Never quote text.",
+          "kind": "str"
+        }
+      ],
+      "after": [
+        "notice"
+      ],
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "when": null
+    },
+    {
+      "id": "amendment",
+      "title": "Read governing amendment",
+      "type": "extract",
+      "doc": "corrigendum",
+      "fields": [
+        {
+          "key": "bid_reference",
+          "hint": "Copy final numeric segment of the printed bid number as text. Return unknown if not readable.",
+          "kind": "str"
+        },
+        {
+          "key": "scope",
+          "hint": "Return FSSAI_FIRE only for a corrigendum to the FSSAI firefighting CAMC at FDA Bhawan, New Delhi. Otherwise return unknown.",
+          "kind": "str"
+        },
+        {
+          "key": "rule",
+          "hint": "Read the amended text, which follows the heading Amended Clause. Return THREE40_TWO60_ONE80 only if it replaces Credentials of Bidder point 6 and lists three works at 40%, or two works at 60%, or one work at 80%. Otherwise return unknown.",
+          "kind": "str"
+        },
+        {
+          "key": "amended_requirement",
+          "hint": "Copy the amended requirement and the affected clause identifier.",
+          "kind": "str"
+        }
+      ],
+      "after": [
+        "corrigendum"
+      ],
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "when": null
+    },
+    {
+      "id": "scope_pages",
+      "title": "Read the technical and submission clauses",
+      "type": "extract",
+      "doc": "notice",
+      "fields": [
+        {
+          "key": "technical_list",
+          "hint": "On the technical criteria page, return present if the numbered list includes ISO, ESIC, EPF, GST, Delhi electrical licence, solvency, non-blacklisting, CA turnover and net worth, OEM support, signed integrity pact and an FSSAI on-site inspection certificate. Otherwise return unknown.",
+          "kind": "str"
+        },
+        {
+          "key": "inspection_limit",
+          "hint": "Read the numeric submission period in days for the FSSAI-certified onsite inspection certificate from the date of the pre-bid meeting. Leave empty if it is unreadable.",
+          "kind": "money"
+        },
+        {
+          "key": "submission_terms",
+          "hint": "Return present if the tender terms require both a permanent Delhi/NCR setup and a signed and stamped tender including ATC. Otherwise return unknown.",
+          "kind": "str"
+        }
+      ],
+      "after": [
+        "notice"
+      ],
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "when": null
+    },
+    {
+      "id": "bidder",
+      "title": "Link bidder, estimate and register scope",
+      "type": "extract",
+      "doc": "records",
+      "fields": [
+        {
+          "key": "bid_reference",
+          "hint": "Copy final numeric segment of the printed bid number as text. Return unknown if not readable.",
+          "kind": "str"
+        },
+        {
+          "key": "estimate",
+          "hint": "Read Fixture estimate from the bidder evidence header. Return a number in INR rupees. One lakh is 100000 rupees and one crore is 10000000 rupees. Leave unreadable or absent amounts empty.",
+          "kind": "money"
+        },
+        {
+          "key": "bidder_name",
+          "hint": "Read the complete company name only. Exclude SYNTHETIC TEST RECORD and the pipe separator. Preserve EXAMPLE if printed in the name. Return unknown if unclear.",
+          "kind": "str"
+        },
+        {
+          "key": "register_scope_code",
+          "hint": "Return exactly bounded when this is the complete work register, it has at most three works, and the reference date is 09 July 2026. Otherwise return unknown. Do not quote the work scope.",
+          "kind": "str"
+        }
+      ],
+      "after": [
+        "records"
+      ],
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "when": null
+    },
+    {
+      "id": "works",
+      "title": "Reconcile work and completion records",
+      "type": "extract",
+      "doc": "records",
+      "fields": [
+        {
+          "key": "work_1_status",
+          "hint": "Work 1 in printed order. Only one token: supported if readable ID and amount, similar government fire and alarm maintenance, matching completion within five years ending printed cutoff. excluded for clearly ineligible work. absent for unused slot in complete list. unknown otherwise. For an unused slot in a visibly complete register output the literal word absent, even when no empty row is printed. Never leave the status blank.",
+          "kind": "str"
+        },
+        {
+          "key": "work_1_ref",
+          "hint": "Work 1 in printed order. Order ID uppercase without spaces or punctuation, else unknown.",
+          "kind": "str"
+        },
+        {
+          "key": "work_1_value",
+          "hint": "Work 1 in printed order. INR rupees, multiply lakh by 100000 or crore by 10000000. Blank if absent or unclear.",
+          "kind": "money"
+        },
+        {
+          "key": "work_2_status",
+          "hint": "Work 2 in printed order. Only one token: supported if readable ID and amount, similar government fire and alarm maintenance, matching completion within five years ending printed cutoff. excluded for clearly ineligible work. absent for unused slot in complete list. unknown otherwise. For an unused slot in a visibly complete register output the literal word absent, even when no empty row is printed. Never leave the status blank.",
+          "kind": "str"
+        },
+        {
+          "key": "work_2_ref",
+          "hint": "Work 2 in printed order. Order ID uppercase without spaces or punctuation, else unknown.",
+          "kind": "str"
+        },
+        {
+          "key": "work_2_value",
+          "hint": "Work 2 in printed order. INR rupees, multiply lakh by 100000 or crore by 10000000. Blank if absent or unclear.",
+          "kind": "money"
+        },
+        {
+          "key": "work_3_status",
+          "hint": "Work 3 in printed order. Only one token: supported if readable ID and amount, similar government fire and alarm maintenance, matching completion within five years ending printed cutoff. excluded for clearly ineligible work. absent for unused slot in complete list. unknown otherwise. For an unused slot in a visibly complete register output the literal word absent, even when no empty row is printed. Never leave the status blank.",
+          "kind": "str"
+        },
+        {
+          "key": "work_3_ref",
+          "hint": "Work 3 in printed order. Order ID uppercase without spaces or punctuation, else unknown.",
+          "kind": "str"
+        },
+        {
+          "key": "work_3_value",
+          "hint": "Work 3 in printed order. INR rupees, multiply lakh by 100000 or crore by 10000000. Blank if absent or unclear.",
+          "kind": "money"
+        }
+      ],
+      "after": [
+        "records"
+      ],
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "when": null
+    },
+    {
+      "id": "inspection_evidence",
+      "title": "Identify site, attendance and certificate",
+      "type": "extract",
+      "doc": "inspection_packet",
+      "fields": [
+        {
+          "key": "bidder_name",
+          "hint": "Read the complete company name only. Exclude SYNTHETIC TEST RECORD and the pipe separator. Preserve EXAMPLE if printed in the name. Return unknown if unclear.",
+          "kind": "str"
+        },
+        {
+          "key": "bid_reference",
+          "hint": "Copy final numeric segment of the printed bid number as text. Return unknown if not readable.",
+          "kind": "str"
+        },
+        {
+          "key": "certificate",
+          "hint": "Return supported if a readable FSSAI-certified site inspection certificate for FDA Bhawan and this bidder appears. Return missing if absent, conflict for a different site or issuer, or unknown if unreadable.",
+          "kind": "str"
+        },
+        {
+          "key": "attendance",
+          "hint": "Return supported if the evidence confirms this bidder attended the meeting and inspected the site. Otherwise return missing, conflict, or unknown.",
+          "kind": "str"
+        }
+      ],
+      "after": [
+        "inspection_packet"
+      ],
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "when": null
+    },
+    {
+      "id": "technical_evidence",
+      "title": "Read registrations, challans and licence",
+      "type": "extract",
+      "doc": "technical_packet",
+      "fields": [
+        {
+          "key": "bidder_name",
+          "hint": "Read the complete company name only. Exclude SYNTHETIC TEST RECORD and the pipe separator. Preserve EXAMPLE if printed in the name. Return unknown if unclear.",
+          "kind": "str"
+        },
+        {
+          "key": "bid_reference",
+          "hint": "Copy final numeric segment of the printed bid number as text. Return unknown if not readable.",
+          "kind": "str"
+        },
+        {
+          "key": "iso",
+          "hint": "Look for a valid ISO certificate issued to this bidder. Return supported only if the underlying evidence is readable, matches this bidder and includes required ownership, validity or paid status. Return missing for an absent attachment, conflict for explicit mismatch, unknown for unreadable or uncertain evidence. A checklist tick alone is unknown. For synthetic sample sheets treat described evidence as fictional evidence only. Read page 1. In this synthetic specimen the written description under the heading represents the evidence. Return one status token.",
+          "kind": "str"
+        },
+        {
+          "key": "esic",
+          "hint": "Look for the bidder’s ESIC registration and latest paid ESIC challan. Return supported only if the underlying evidence is readable, matches this bidder and includes required ownership, validity or paid status. Return missing for an absent attachment, conflict for explicit mismatch, unknown for unreadable or uncertain evidence. A checklist tick alone is unknown. For synthetic sample sheets treat described evidence as fictional evidence only. Read page 1. In this synthetic specimen the written description under the heading represents the evidence. Return one status token.",
+          "kind": "str"
+        },
+        {
+          "key": "epf",
+          "hint": "Look for the bidder’s EPF registration and latest paid EPF challan. Return supported only if the underlying evidence is readable, matches this bidder and includes required ownership, validity or paid status. Return missing for an absent attachment, conflict for explicit mismatch, unknown for unreadable or uncertain evidence. A checklist tick alone is unknown. For synthetic sample sheets treat described evidence as fictional evidence only. Read page 1. In this synthetic specimen the written description under the heading represents the evidence. Return one status token.",
+          "kind": "str"
+        },
+        {
+          "key": "gst",
+          "hint": "Look for the bidder’s GST registration and latest paid GST challan. Return supported only if the underlying evidence is readable, matches this bidder and includes required ownership, validity or paid status. Return missing for an absent attachment, conflict for explicit mismatch, unknown for unreadable or uncertain evidence. A checklist tick alone is unknown. For synthetic sample sheets treat described evidence as fictional evidence only. Read page 1. In this synthetic specimen the written description under the heading represents the evidence. Return one status token.",
+          "kind": "str"
+        },
+        {
+          "key": "electrical_licence",
+          "hint": "Return supported for a current Delhi Government electrical licence for this bidder. Return conflict for an explicitly printed issuer outside Delhi, including Haryana, even if no Delhi licence appears. Return missing only if no electrical licence entry exists. Return unknown if unclear. Output exactly one token.",
+          "kind": "str"
+        }
+      ],
+      "after": [
+        "technical_packet"
+      ],
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "when": null
+    },
+    {
+      "id": "submission_evidence",
+      "title": "Read undertakings and integrity pact",
+      "type": "extract",
+      "doc": "submission_packet",
+      "fields": [
+        {
+          "key": "bidder_name",
+          "hint": "Read the complete company name only. Exclude SYNTHETIC TEST RECORD and the pipe separator. Preserve EXAMPLE if printed in the name. Return unknown if unclear.",
+          "kind": "str"
+        },
+        {
+          "key": "bid_reference",
+          "hint": "Copy final numeric segment of the printed bid number as text. Return unknown if not readable.",
+          "kind": "str"
+        },
+        {
+          "key": "solvency",
+          "hint": "On page 1 locate the row headed Solvency undertaking. The SYNTHETIC specimen uses text in the row as evidence. Return supported if the row explicitly describes the signed evidence for this bidder. Return conflict for contradictory evidence, missing if the row is absent, unknown if unclear. Output exactly one status word.",
+          "kind": "str"
+        },
+        {
+          "key": "non_blacklisting",
+          "hint": "On page 1 locate the row headed Non-blacklisting undertaking. The SYNTHETIC specimen uses text in the row as evidence. Return supported if the row explicitly describes the signed evidence for this bidder. Return conflict for contradictory evidence, missing if the row is absent, unknown if unclear. Output exactly one status word.",
+          "kind": "str"
+        },
+        {
+          "key": "integrity_pact",
+          "hint": "On page 1 locate the row headed Integrity pact. The SYNTHETIC specimen uses text in the row as evidence. Return supported if the row explicitly describes the signed evidence for this bidder. Return conflict for contradictory evidence, missing if the row is absent, unknown if unclear. Output exactly one status word.",
+          "kind": "str"
+        }
+      ],
+      "after": [
+        "submission_packet"
+      ],
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "when": null
+    },
+    {
+      "id": "finance",
+      "title": "Read three annual turnover figures",
+      "type": "extract",
+      "doc": "records",
+      "fields": [
+        {
+          "key": "turnover_status",
+          "hint": "Return complete only for three legible turnover amounts with explicit units for FY 2023-24, 2024-25 and 2025-26, once each. Otherwise unknown.",
+          "kind": "str"
+        },
+        {
+          "key": "turnover_1",
+          "hint": "Read turnover for the first distinct financial year in the turnover statement. Return a number in INR rupees. One lakh is 100000 rupees and one crore is 10000000 rupees. Leave unreadable or absent amounts empty.",
+          "kind": "money"
+        },
+        {
+          "key": "turnover_2",
+          "hint": "Read turnover for the second distinct financial year in the turnover statement. Return a number in INR rupees. One lakh is 100000 rupees and one crore is 10000000 rupees. Leave unreadable or absent amounts empty.",
+          "kind": "money"
+        },
+        {
+          "key": "turnover_3",
+          "hint": "Read turnover for the third distinct financial year in the turnover statement. Return a number in INR rupees. One lakh is 100000 rupees and one crore is 10000000 rupees. Leave unreadable or absent amounts empty.",
+          "kind": "money"
+        }
+      ],
+      "after": [
+        "records"
+      ],
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "when": null
+    },
+    {
+      "id": "support",
+      "title": "Read CA schedules and manufacturer support",
+      "type": "extract",
+      "doc": "technical_packet",
+      "fields": [
+        {
+          "key": "ca_net_worth",
+          "hint": "Read page 2 of the supplied packet. For this synthetic specimen use the written evidence under the matching heading. Output exactly supported, conflict, missing or unknown. Look for the bidder’s CA turnover and net worth certificate with both items evident. Return supported only if the underlying evidence is readable, matches this bidder and includes required ownership, validity or paid status. Return missing for an absent attachment, conflict for explicit mismatch, unknown for unreadable or uncertain evidence. A checklist tick alone is unknown. For synthetic sample sheets treat described evidence as fictional evidence only.",
+          "kind": "str"
+        },
+        {
+          "key": "financial_statements",
+          "hint": "Read page 2 of the supplied packet. For this synthetic specimen use the written evidence under the matching heading. Output exactly supported, conflict, missing or unknown. Look for the CA-certified five-year financial schedule covering FY 2020–21 through 2024–25 with both standalone and consolidated statements as listed under Financial Details. Return supported only if the underlying evidence is readable, matches this bidder and includes required ownership, validity or paid status. Return missing for an absent attachment, conflict for explicit mismatch, unknown for unreadable or uncertain evidence. A checklist tick alone is unknown. For synthetic sample sheets treat described evidence as fictional evidence only.",
+          "kind": "str"
+        },
+        {
+          "key": "oem_support",
+          "hint": "Read page 2 of the supplied packet. For this synthetic specimen use the written evidence under the matching heading. Output exactly supported, conflict, missing or unknown. Look for an OEM-issued technical support certificate for fire alarms that identifies this bidder. Return supported only if the underlying evidence is readable, matches this bidder and includes required ownership, validity or paid status. Return missing for an absent attachment, conflict for explicit mismatch, unknown for unreadable or uncertain evidence. A checklist tick alone is unknown. For synthetic sample sheets treat described evidence as fictional evidence only.",
+          "kind": "str"
+        }
+      ],
+      "after": [
+        "technical_packet"
+      ],
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "when": null
+    },
+    {
+      "id": "dates",
+      "title": "Compare meeting and acknowledgement dates",
+      "type": "extract",
+      "doc": "inspection_packet",
+      "fields": [
+        {
+          "key": "same_month",
+          "hint": "Return yes only when the pre-bid meeting date and the stamped acknowledgement showing submission of the inspection certificate are both explicit, and share the same month and year. Otherwise return unknown. Both must be valid calendar dates.",
+          "kind": "str"
+        },
+        {
+          "key": "meeting_day",
+          "hint": "Read the day of month for the pre-bid meeting date. Only emit a number when the complete date is legible.",
+          "kind": "money"
+        },
+        {
+          "key": "submission_day",
+          "hint": "Read the day of month on the acknowledgement of receipt of the inspection certificate. Use the submission date, not the certificate issue date. Only emit a number when the complete date is legible.",
+          "kind": "money"
+        },
+        {
+          "key": "date_evidence",
+          "hint": "Copy the meeting date and the inspection-certificate submission date as printed, with their labels.",
+          "kind": "str"
+        }
+      ],
+      "after": [
+        "inspection_packet"
+      ],
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "when": null
+    },
+    {
+      "id": "receipt_read",
+      "title": "Independently read receipt date",
+      "type": "extract",
+      "doc": "inspection_packet",
+      "fields": [
+        {
+          "key": "visible_day",
+          "kind": "money",
+          "hint": "Look only at the acknowledged submission date on the receipt. Output the day number only if every date character is clearly visible. For blur, obscuration, missing receipt, or uncertainty leave blank. Never infer from context or other dates."
+        }
+      ],
+      "after": [
+        "inspection_packet"
+      ],
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "when": null
+    },
+    {
+      "id": "office",
+      "title": "Read office proof and ATC endorsement",
+      "type": "extract",
+      "doc": "submission_packet",
+      "fields": [
+        {
+          "key": "office_proof",
+          "hint": "Read page 2 of the supplied packet. For this synthetic specimen use the written evidence under the matching heading. Output exactly supported, conflict, missing or unknown. Look for evidence of an established permanent Delhi/NCR office tied to the bidder. Return supported only if the underlying evidence is readable, matches this bidder and includes required ownership, validity or paid status. Return missing for an absent attachment, conflict for explicit mismatch, unknown for unreadable or uncertain evidence. A checklist tick alone is unknown. For synthetic sample sheets treat described evidence as fictional evidence only.",
+          "kind": "str"
+        },
+        {
+          "key": "signed_tender",
+          "hint": "Read page 2 of the supplied packet. For this synthetic specimen use the written evidence under the matching heading. Output exactly supported, conflict, missing or unknown. Look for the bidder signature and stamp on a tender and ATC endorsement for this bid. Return supported only if the underlying evidence is readable, matches this bidder and includes required ownership, validity or paid status. Return missing for an absent attachment, conflict for explicit mismatch, unknown for unreadable or uncertain evidence. A checklist tick alone is unknown. For synthetic sample sheets treat described evidence as fictional evidence only.",
+          "kind": "str"
+        }
+      ],
+      "after": [
+        "submission_packet"
+      ],
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "when": null
+    },
+    {
+      "id": "source",
+      "title": "01 | Resolve conflicting tender clauses",
+      "type": "check",
+      "when": null,
+      "after": [
+        "base",
+        "amendment",
+        "bidder"
+      ],
+      "rules": [
+        {
+          "id": "source_linked",
+          "key": "source_linked",
+          "label": "Issuer, scope, bid reference and amendment rule agree",
+          "calc": "((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.rule == \"THREE40_TWO60_ONE80\") && base.clause_pattern_code == \"aligned\" && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\")",
+          "severity": "flag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        }
+      ]
+    },
+    {
+      "id": "workscope",
+      "title": "02 | Validate register and estimate",
+      "type": "check",
+      "when": null,
+      "after": [
+        "source",
+        "base",
+        "amendment",
+        "bidder",
+        "works"
+      ],
+      "rules": [
+        {
+          "id": "experience_evidence",
+          "key": "experience_evidence",
+          "label": "There is sufficient linked evidence to assess experience",
+          "calc": "(((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.rule == \"THREE40_TWO60_ONE80\") && base.clause_pattern_code == \"aligned\" && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && bidder.estimate == 10000000 && (works.work_1_status != \"supported\" || works.work_2_status != \"supported\" || works.work_1_ref != works.work_2_ref || works.work_1_value == works.work_2_value) && (works.work_1_status != \"supported\" || works.work_3_status != \"supported\" || works.work_1_ref != works.work_3_ref || works.work_1_value == works.work_3_value) && (works.work_2_status != \"supported\" || works.work_3_status != \"supported\" || works.work_2_ref != works.work_3_ref || works.work_2_value == works.work_3_value) && ((((works.work_1_status == \"supported\" && works.work_1_ref != \"\" && works.work_1_ref != \"unknown\" && works.work_1_value > 0) && works.work_1_value >= 8000000) || ((works.work_2_status == \"supported\" && works.work_2_ref != \"\" && works.work_2_ref != \"unknown\" && works.work_2_value > 0) && works.work_2_value >= 8000000) || ((works.work_3_status == \"supported\" && works.work_3_ref != \"\" && works.work_3_ref != \"unknown\" && works.work_3_value > 0) && works.work_3_value >= 8000000) || (((works.work_1_status == \"supported\" && works.work_1_ref != \"\" && works.work_1_ref != \"unknown\" && works.work_1_value > 0) && works.work_1_value >= 6000000) && ((works.work_2_status == \"supported\" && works.work_2_ref != \"\" && works.work_2_ref != \"unknown\" && works.work_2_value > 0) && works.work_2_value >= 6000000) && works.work_1_ref != works.work_2_ref) || (((works.work_1_status == \"supported\" && works.work_1_ref != \"\" && works.work_1_ref != \"unknown\" && works.work_1_value > 0) && works.work_1_value >= 6000000) && ((works.work_3_status == \"supported\" && works.work_3_ref != \"\" && works.work_3_ref != \"unknown\" && works.work_3_value > 0) && works.work_3_value >= 6000000) && works.work_1_ref != works.work_3_ref) || (((works.work_2_status == \"supported\" && works.work_2_ref != \"\" && works.work_2_ref != \"unknown\" && works.work_2_value > 0) && works.work_2_value >= 6000000) && ((works.work_3_status == \"supported\" && works.work_3_ref != \"\" && works.work_3_ref != \"unknown\" && works.work_3_value > 0) && works.work_3_value >= 6000000) && works.work_2_ref != works.work_3_ref) || (((works.work_1_status == \"supported\" && works.work_1_ref != \"\" && works.work_1_ref != \"unknown\" && works.work_1_value > 0) && works.work_1_value >= 4000000) && ((works.work_2_status == \"supported\" && works.work_2_ref != \"\" && works.work_2_ref != \"unknown\" && works.work_2_value > 0) && works.work_2_value >= 4000000) && ((works.work_3_status == \"supported\" && works.work_3_ref != \"\" && works.work_3_ref != \"unknown\" && works.work_3_value > 0) && works.work_3_value >= 4000000) && works.work_1_ref != works.work_2_ref && works.work_1_ref != works.work_3_ref && works.work_2_ref != works.work_3_ref)) || (bidder.register_scope_code == \"bounded\" && ((works.work_1_status == \"supported\" && works.work_1_ref != \"\" && works.work_1_ref != \"unknown\" && works.work_1_value > 0) || works.work_1_status == \"absent\" || works.work_1_status == \"excluded\") && ((works.work_2_status == \"supported\" && works.work_2_ref != \"\" && works.work_2_ref != \"unknown\" && works.work_2_value > 0) || works.work_2_status == \"absent\" || works.work_2_status == \"excluded\") && ((works.work_3_status == \"supported\" && works.work_3_ref != \"\" && works.work_3_ref != \"unknown\" && works.work_3_value > 0) || works.work_3_status == \"absent\" || works.work_3_status == \"excluded\"))))",
+          "severity": "flag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        }
+      ]
+    },
+    {
+      "id": "routes",
+      "title": "03 | Test distinct 40 / 60 / 80 routes",
+      "type": "check",
+      "when": null,
+      "after": [
+        "workscope",
+        "base",
+        "amendment",
+        "bidder",
+        "works"
+      ],
+      "rules": [
+        {
+          "id": "experience_threshold",
+          "key": "experience_threshold",
+          "label": "At least one amended experience route is supported when assessable",
+          "calc": "((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.rule == \"THREE40_TWO60_ONE80\") && base.clause_pattern_code == \"aligned\" && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && bidder.estimate == 10000000 && (works.work_1_status != \"supported\" || works.work_2_status != \"supported\" || works.work_1_ref != works.work_2_ref || works.work_1_value == works.work_2_value) && (works.work_1_status != \"supported\" || works.work_3_status != \"supported\" || works.work_1_ref != works.work_3_ref || works.work_1_value == works.work_3_value) && (works.work_2_status != \"supported\" || works.work_3_status != \"supported\" || works.work_2_ref != works.work_3_ref || works.work_2_value == works.work_3_value) && (bidder.register_scope_code == \"bounded\" && ((works.work_1_status == \"supported\" && works.work_1_ref != \"\" && works.work_1_ref != \"unknown\" && works.work_1_value > 0) || works.work_1_status == \"absent\" || works.work_1_status == \"excluded\") && ((works.work_2_status == \"supported\" && works.work_2_ref != \"\" && works.work_2_ref != \"unknown\" && works.work_2_value > 0) || works.work_2_status == \"absent\" || works.work_2_status == \"excluded\") && ((works.work_3_status == \"supported\" && works.work_3_ref != \"\" && works.work_3_ref != \"unknown\" && works.work_3_value > 0) || works.work_3_status == \"absent\" || works.work_3_status == \"excluded\"))) == false) || (((works.work_1_status == \"supported\" && works.work_1_ref != \"\" && works.work_1_ref != \"unknown\" && works.work_1_value > 0) && works.work_1_value >= 8000000) || ((works.work_2_status == \"supported\" && works.work_2_ref != \"\" && works.work_2_ref != \"unknown\" && works.work_2_value > 0) && works.work_2_value >= 8000000) || ((works.work_3_status == \"supported\" && works.work_3_ref != \"\" && works.work_3_ref != \"unknown\" && works.work_3_value > 0) && works.work_3_value >= 8000000) || (((works.work_1_status == \"supported\" && works.work_1_ref != \"\" && works.work_1_ref != \"unknown\" && works.work_1_value > 0) && works.work_1_value >= 6000000) && ((works.work_2_status == \"supported\" && works.work_2_ref != \"\" && works.work_2_ref != \"unknown\" && works.work_2_value > 0) && works.work_2_value >= 6000000) && works.work_1_ref != works.work_2_ref) || (((works.work_1_status == \"supported\" && works.work_1_ref != \"\" && works.work_1_ref != \"unknown\" && works.work_1_value > 0) && works.work_1_value >= 6000000) && ((works.work_3_status == \"supported\" && works.work_3_ref != \"\" && works.work_3_ref != \"unknown\" && works.work_3_value > 0) && works.work_3_value >= 6000000) && works.work_1_ref != works.work_3_ref) || (((works.work_2_status == \"supported\" && works.work_2_ref != \"\" && works.work_2_ref != \"unknown\" && works.work_2_value > 0) && works.work_2_value >= 6000000) && ((works.work_3_status == \"supported\" && works.work_3_ref != \"\" && works.work_3_ref != \"unknown\" && works.work_3_value > 0) && works.work_3_value >= 6000000) && works.work_2_ref != works.work_3_ref) || (((works.work_1_status == \"supported\" && works.work_1_ref != \"\" && works.work_1_ref != \"unknown\" && works.work_1_value > 0) && works.work_1_value >= 4000000) && ((works.work_2_status == \"supported\" && works.work_2_ref != \"\" && works.work_2_ref != \"unknown\" && works.work_2_value > 0) && works.work_2_value >= 4000000) && ((works.work_3_status == \"supported\" && works.work_3_ref != \"\" && works.work_3_ref != \"unknown\" && works.work_3_value > 0) && works.work_3_value >= 4000000) && works.work_1_ref != works.work_2_ref && works.work_1_ref != works.work_3_ref && works.work_2_ref != works.work_3_ref))",
+          "severity": "fail",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "duplicate_supported_work",
+          "key": "duplicate_supported_work",
+          "label": "No repeated supported contract reference in the submitted register",
+          "calc": "((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.rule == \"THREE40_TWO60_ONE80\") && base.clause_pattern_code == \"aligned\" && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\")) == false) || (((works.work_1_status == \"supported\" && works.work_2_status == \"supported\" && works.work_1_ref != \"\" && works.work_1_ref != \"unknown\" && works.work_1_ref == works.work_2_ref) || (works.work_1_status == \"supported\" && works.work_3_status == \"supported\" && works.work_1_ref != \"\" && works.work_1_ref != \"unknown\" && works.work_1_ref == works.work_3_ref) || (works.work_2_status == \"supported\" && works.work_3_status == \"supported\" && works.work_2_ref != \"\" && works.work_2_ref != \"unknown\" && works.work_2_ref == works.work_3_ref)) == false)",
+          "severity": "fail",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        }
+      ]
+    },
+    {
+      "id": "years",
+      "title": "04 | Confirm fiscal years and minimum",
+      "type": "check",
+      "when": null,
+      "after": [
+        "source",
+        "base",
+        "amendment",
+        "bidder",
+        "finance"
+      ],
+      "rules": [
+        {
+          "id": "turnover_evidence",
+          "key": "turnover_evidence",
+          "label": "Three distinct financial years can be compared with the published minimum",
+          "calc": "(((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.rule == \"THREE40_TWO60_ONE80\") && base.clause_pattern_code == \"aligned\" && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && base.turnover_min == 8400000 && finance.turnover_1 > 0 && finance.turnover_2 > 0 && finance.turnover_3 > 0 && finance.turnover_status == \"complete\")",
+          "severity": "flag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        }
+      ]
+    },
+    {
+      "id": "average",
+      "title": "05 | Compare average turnover",
+      "type": "check",
+      "when": null,
+      "after": [
+        "years",
+        "base",
+        "amendment",
+        "bidder",
+        "finance"
+      ],
+      "rules": [
+        {
+          "id": "turnover_threshold",
+          "key": "turnover_threshold",
+          "label": "The three-year average meets the published minimum when assessable",
+          "calc": "((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.rule == \"THREE40_TWO60_ONE80\") && base.clause_pattern_code == \"aligned\" && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && base.turnover_min == 8400000 && finance.turnover_1 > 0 && finance.turnover_2 > 0 && finance.turnover_3 > 0 && finance.turnover_status == \"complete\") == false) || (finance.turnover_1 + finance.turnover_2 + finance.turnover_3 >= base.turnover_min * 3)",
+          "severity": "fail",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        }
+      ]
+    },
+    {
+      "id": "inspectionlink",
+      "title": "06 | Link inspection",
+      "type": "check",
+      "when": null,
+      "after": [
+        "base",
+        "amendment",
+        "bidder",
+        "inspection_evidence",
+        "scope_pages"
+      ],
+      "rules": [
+        {
+          "id": "inspection_link",
+          "key": "inspection_link",
+          "label": "Evidence belongs to the same bidder and bid, and source clauses were read",
+          "calc": "((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (inspection_evidence.bidder_name == bidder.bidder_name || (inspection_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && inspection_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\" && scope_pages.inspection_limit == 2)",
+          "severity": "flag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        }
+      ]
+    },
+    {
+      "id": "inspection4",
+      "title": "07 | Site and attendance",
+      "type": "check",
+      "when": null,
+      "after": [
+        "inspectionlink",
+        "base",
+        "amendment",
+        "bidder",
+        "inspection_evidence",
+        "scope_pages"
+      ],
+      "rules": [
+        {
+          "id": "certificate_present",
+          "key": "certificate_present",
+          "label": "Evidence available for the bidder’s certified FSSAI site inspection",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (inspection_evidence.bidder_name == bidder.bidder_name || (inspection_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && inspection_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\" && scope_pages.inspection_limit == 2) == false) || inspection_evidence.certificate == \"supported\" || inspection_evidence.certificate == \"conflict\"",
+          "severity": "flag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "certificate_match",
+          "key": "certificate_match",
+          "label": "No explicit contradiction for the bidder’s certified FSSAI site inspection",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (inspection_evidence.bidder_name == bidder.bidder_name || (inspection_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && inspection_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\" && scope_pages.inspection_limit == 2) == false) || inspection_evidence.certificate != \"conflict\"",
+          "severity": "fail",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "attendance_present",
+          "key": "attendance_present",
+          "label": "Evidence available for recorded attendance and inspection",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (inspection_evidence.bidder_name == bidder.bidder_name || (inspection_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && inspection_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\" && scope_pages.inspection_limit == 2) == false) || inspection_evidence.attendance == \"supported\" || inspection_evidence.attendance == \"conflict\"",
+          "severity": "flag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "attendance_match",
+          "key": "attendance_match",
+          "label": "No explicit contradiction for recorded attendance and inspection",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (inspection_evidence.bidder_name == bidder.bidder_name || (inspection_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && inspection_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\" && scope_pages.inspection_limit == 2) == false) || inspection_evidence.attendance != \"conflict\"",
+          "severity": "fail",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        }
+      ]
+    },
+    {
+      "id": "inspection2",
+      "title": "08 | Receipt deadline",
+      "type": "check",
+      "when": null,
+      "after": [
+        "inspectionlink",
+        "base",
+        "amendment",
+        "bidder",
+        "inspection_evidence",
+        "scope_pages",
+        "dates",
+        "receipt_read"
+      ],
+      "rules": [
+        {
+          "id": "inspection_dates",
+          "key": "inspection_dates",
+          "label": "Meeting and certificate submission dates are readable and comparable",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (inspection_evidence.bidder_name == bidder.bidder_name || (inspection_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && inspection_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\" && scope_pages.inspection_limit == 2) == false) || (((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (inspection_evidence.bidder_name == bidder.bidder_name || (inspection_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && inspection_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\" && scope_pages.inspection_limit == 2) && dates.same_month == \"yes\" && receipt_read.visible_day == dates.submission_day && receipt_read.visible_day >= 1 && dates.meeting_day >= 1 && dates.meeting_day <= 31 && dates.submission_day >= 1 && dates.submission_day <= 31)",
+          "severity": "flag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "inspection_deadline",
+          "key": "inspection_deadline",
+          "label": "Certificate submission is within the two-day window when dates are comparable",
+          "calc": "((((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (inspection_evidence.bidder_name == bidder.bidder_name || (inspection_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && inspection_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\" && scope_pages.inspection_limit == 2) && dates.same_month == \"yes\" && receipt_read.visible_day == dates.submission_day && receipt_read.visible_day >= 1 && dates.meeting_day >= 1 && dates.meeting_day <= 31 && dates.submission_day >= 1 && dates.submission_day <= 31) == false) || (dates.submission_day >= dates.meeting_day && dates.submission_day <= dates.meeting_day + scope_pages.inspection_limit)",
+          "severity": "fail",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        }
+      ]
+    },
+    {
+      "id": "technicallink",
+      "title": "09 | Link technical file",
+      "type": "check",
+      "when": null,
+      "after": [
+        "base",
+        "amendment",
+        "bidder",
+        "technical_evidence",
+        "scope_pages"
+      ],
+      "rules": [
+        {
+          "id": "technical_link",
+          "key": "technical_link",
+          "label": "Evidence belongs to the same bidder and bid, and source clauses were read",
+          "calc": "((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (technical_evidence.bidder_name == bidder.bidder_name || (technical_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && technical_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\")",
+          "severity": "flag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        }
+      ]
+    },
+    {
+      "id": "technical8",
+      "title": "10 | ISO and paid challans",
+      "type": "check",
+      "when": null,
+      "after": [
+        "technicallink",
+        "base",
+        "amendment",
+        "bidder",
+        "technical_evidence",
+        "scope_pages"
+      ],
+      "rules": [
+        {
+          "id": "iso_present",
+          "key": "iso_present",
+          "label": "Evidence available for a valid ISO certificate issued to this bidder",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (technical_evidence.bidder_name == bidder.bidder_name || (technical_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && technical_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\") == false) || technical_evidence.iso == \"supported\" || technical_evidence.iso == \"conflict\"",
+          "severity": "flag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "iso_match",
+          "key": "iso_match",
+          "label": "No explicit contradiction for a valid ISO certificate issued to this bidder",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (technical_evidence.bidder_name == bidder.bidder_name || (technical_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && technical_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\") == false) || technical_evidence.iso != \"conflict\"",
+          "severity": "fail",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "esic_present",
+          "key": "esic_present",
+          "label": "Evidence available for the bidder’s ESIC registration and latest paid ESIC challan",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (technical_evidence.bidder_name == bidder.bidder_name || (technical_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && technical_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\") == false) || technical_evidence.esic == \"supported\" || technical_evidence.esic == \"conflict\"",
+          "severity": "flag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "esic_match",
+          "key": "esic_match",
+          "label": "No explicit contradiction for the bidder’s ESIC registration and latest paid ESIC challan",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (technical_evidence.bidder_name == bidder.bidder_name || (technical_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && technical_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\") == false) || technical_evidence.esic != \"conflict\"",
+          "severity": "fail",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "epf_present",
+          "key": "epf_present",
+          "label": "Evidence available for the bidder’s EPF registration and latest paid EPF challan",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (technical_evidence.bidder_name == bidder.bidder_name || (technical_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && technical_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\") == false) || technical_evidence.epf == \"supported\" || technical_evidence.epf == \"conflict\"",
+          "severity": "flag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "epf_match",
+          "key": "epf_match",
+          "label": "No explicit contradiction for the bidder’s EPF registration and latest paid EPF challan",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (technical_evidence.bidder_name == bidder.bidder_name || (technical_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && technical_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\") == false) || technical_evidence.epf != \"conflict\"",
+          "severity": "fail",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "gst_present",
+          "key": "gst_present",
+          "label": "Evidence available for the bidder’s GST registration and latest paid GST challan",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (technical_evidence.bidder_name == bidder.bidder_name || (technical_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && technical_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\") == false) || technical_evidence.gst == \"supported\" || technical_evidence.gst == \"conflict\"",
+          "severity": "flag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "gst_match",
+          "key": "gst_match",
+          "label": "No explicit contradiction for the bidder’s GST registration and latest paid GST challan",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (technical_evidence.bidder_name == bidder.bidder_name || (technical_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && technical_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\") == false) || technical_evidence.gst != \"conflict\"",
+          "severity": "fail",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        }
+      ]
+    },
+    {
+      "id": "technical2",
+      "title": "11 | Delhi electrical licence",
+      "type": "check",
+      "when": null,
+      "after": [
+        "technicallink",
+        "base",
+        "amendment",
+        "bidder",
+        "technical_evidence",
+        "scope_pages"
+      ],
+      "rules": [
+        {
+          "id": "electrical_licence_present",
+          "key": "electrical_licence_present",
+          "label": "Evidence available for a current electrical licence for this bidder issued by the Delhi government",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (technical_evidence.bidder_name == bidder.bidder_name || (technical_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && technical_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\") == false) || technical_evidence.electrical_licence == \"supported\" || technical_evidence.electrical_licence == \"conflict\"",
+          "severity": "flag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "electrical_licence_match",
+          "key": "electrical_licence_match",
+          "label": "No explicit contradiction for a current electrical licence for this bidder issued by the Delhi government",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (technical_evidence.bidder_name == bidder.bidder_name || (technical_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && technical_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\") == false) || technical_evidence.electrical_licence != \"conflict\"",
+          "severity": "fail",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        }
+      ]
+    },
+    {
+      "id": "technical6",
+      "title": "12 | CA and OEM evidence",
+      "type": "check",
+      "when": null,
+      "after": [
+        "technicallink",
+        "base",
+        "amendment",
+        "bidder",
+        "technical_evidence",
+        "scope_pages",
+        "support"
+      ],
+      "rules": [
+        {
+          "id": "ca_net_worth_present",
+          "key": "ca_net_worth_present",
+          "label": "Evidence available for the bidder’s CA turnover and net worth certificate with both items evident",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (technical_evidence.bidder_name == bidder.bidder_name || (technical_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && technical_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\") == false) || support.ca_net_worth == \"supported\" || support.ca_net_worth == \"conflict\"",
+          "severity": "flag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "ca_net_worth_match",
+          "key": "ca_net_worth_match",
+          "label": "No explicit contradiction for the bidder’s CA turnover and net worth certificate with both items evident",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (technical_evidence.bidder_name == bidder.bidder_name || (technical_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && technical_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\") == false) || support.ca_net_worth != \"conflict\"",
+          "severity": "fail",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "financial_statements_present",
+          "key": "financial_statements_present",
+          "label": "Evidence available for the CA-certified five-year financial schedule covering FY 2020–21 through 2024–25 with both standalone and consolidated statements as listed under Financial Details",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (technical_evidence.bidder_name == bidder.bidder_name || (technical_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && technical_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\") == false) || support.financial_statements == \"supported\" || support.financial_statements == \"conflict\"",
+          "severity": "flag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "financial_statements_match",
+          "key": "financial_statements_match",
+          "label": "No explicit contradiction for the CA-certified five-year financial schedule covering FY 2020–21 through 2024–25 with both standalone and consolidated statements as listed under Financial Details",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (technical_evidence.bidder_name == bidder.bidder_name || (technical_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && technical_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\") == false) || support.financial_statements != \"conflict\"",
+          "severity": "fail",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "oem_support_present",
+          "key": "oem_support_present",
+          "label": "Evidence available for an OEM-issued technical support certificate for fire alarms that identifies this bidder",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (technical_evidence.bidder_name == bidder.bidder_name || (technical_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && technical_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\") == false) || support.oem_support == \"supported\" || support.oem_support == \"conflict\"",
+          "severity": "flag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "oem_support_match",
+          "key": "oem_support_match",
+          "label": "No explicit contradiction for an OEM-issued technical support certificate for fire alarms that identifies this bidder",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (technical_evidence.bidder_name == bidder.bidder_name || (technical_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && technical_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\") == false) || support.oem_support != \"conflict\"",
+          "severity": "fail",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        }
+      ]
+    },
+    {
+      "id": "submissionlink",
+      "title": "13 | Link declarations",
+      "type": "check",
+      "when": null,
+      "after": [
+        "base",
+        "amendment",
+        "bidder",
+        "submission_evidence",
+        "scope_pages"
+      ],
+      "rules": [
+        {
+          "id": "submission_link",
+          "key": "submission_link",
+          "label": "Evidence belongs to the same bidder and bid, and source clauses were read",
+          "calc": "((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (submission_evidence.bidder_name == bidder.bidder_name || (submission_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && submission_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\" && scope_pages.submission_terms == \"present\")",
+          "severity": "flag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        }
+      ]
+    },
+    {
+      "id": "submission6",
+      "title": "14 | Signed undertakings",
+      "type": "check",
+      "when": null,
+      "after": [
+        "submissionlink",
+        "base",
+        "amendment",
+        "bidder",
+        "submission_evidence",
+        "scope_pages"
+      ],
+      "rules": [
+        {
+          "id": "solvency_present",
+          "key": "solvency_present",
+          "label": "Evidence available for the signed bidder undertaking on letterhead that it holds a valid solvency certificate or bank financial credibility evidence",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (submission_evidence.bidder_name == bidder.bidder_name || (submission_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && submission_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\" && scope_pages.submission_terms == \"present\") == false) || submission_evidence.solvency == \"supported\" || submission_evidence.solvency == \"conflict\"",
+          "severity": "flag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "solvency_match",
+          "key": "solvency_match",
+          "label": "No explicit contradiction for the signed bidder undertaking on letterhead that it holds a valid solvency certificate or bank financial credibility evidence",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (submission_evidence.bidder_name == bidder.bidder_name || (submission_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && submission_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\" && scope_pages.submission_terms == \"present\") == false) || submission_evidence.solvency != \"conflict\"",
+          "severity": "fail",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "non_blacklisting_present",
+          "key": "non_blacklisting_present",
+          "label": "Evidence available for the signed bidder undertaking on letterhead stating it has not been blacklisted, debarred or suspended",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (submission_evidence.bidder_name == bidder.bidder_name || (submission_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && submission_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\" && scope_pages.submission_terms == \"present\") == false) || submission_evidence.non_blacklisting == \"supported\" || submission_evidence.non_blacklisting == \"conflict\"",
+          "severity": "flag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "non_blacklisting_match",
+          "key": "non_blacklisting_match",
+          "label": "No explicit contradiction for the signed bidder undertaking on letterhead stating it has not been blacklisted, debarred or suspended",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (submission_evidence.bidder_name == bidder.bidder_name || (submission_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && submission_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\" && scope_pages.submission_terms == \"present\") == false) || submission_evidence.non_blacklisting != \"conflict\"",
+          "severity": "fail",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "integrity_pact_present",
+          "key": "integrity_pact_present",
+          "label": "Evidence available for a signed integrity pact identifying this bid and this bidder",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (submission_evidence.bidder_name == bidder.bidder_name || (submission_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && submission_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\" && scope_pages.submission_terms == \"present\") == false) || submission_evidence.integrity_pact == \"supported\" || submission_evidence.integrity_pact == \"conflict\"",
+          "severity": "flag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "integrity_pact_match",
+          "key": "integrity_pact_match",
+          "label": "No explicit contradiction for a signed integrity pact identifying this bid and this bidder",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (submission_evidence.bidder_name == bidder.bidder_name || (submission_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && submission_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\" && scope_pages.submission_terms == \"present\") == false) || submission_evidence.integrity_pact != \"conflict\"",
+          "severity": "fail",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        }
+      ]
+    },
+    {
+      "id": "submission4",
+      "title": "15 | Office proof and signed ATC",
+      "type": "check",
+      "when": null,
+      "after": [
+        "submissionlink",
+        "base",
+        "amendment",
+        "bidder",
+        "submission_evidence",
+        "scope_pages",
+        "office"
+      ],
+      "rules": [
+        {
+          "id": "office_proof_present",
+          "key": "office_proof_present",
+          "label": "Evidence available for evidence of an established permanent Delhi/NCR office tied to the bidder",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (submission_evidence.bidder_name == bidder.bidder_name || (submission_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && submission_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\" && scope_pages.submission_terms == \"present\") == false) || office.office_proof == \"supported\" || office.office_proof == \"conflict\"",
+          "severity": "flag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "office_proof_match",
+          "key": "office_proof_match",
+          "label": "No explicit contradiction for evidence of an established permanent Delhi/NCR office tied to the bidder",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (submission_evidence.bidder_name == bidder.bidder_name || (submission_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && submission_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\" && scope_pages.submission_terms == \"present\") == false) || office.office_proof != \"conflict\"",
+          "severity": "fail",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "signed_tender_present",
+          "key": "signed_tender_present",
+          "label": "Evidence available for the bidder signature and stamp on a tender and ATC endorsement for this bid",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (submission_evidence.bidder_name == bidder.bidder_name || (submission_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && submission_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\" && scope_pages.submission_terms == \"present\") == false) || office.signed_tender == \"supported\" || office.signed_tender == \"conflict\"",
+          "severity": "flag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        },
+        {
+          "id": "signed_tender_match",
+          "key": "signed_tender_match",
+          "label": "No explicit contradiction for the bidder signature and stamp on a tender and ATC endorsement for this bid",
+          "calc": "(((((base.scope == \"FSSAI_FIRE\" && amendment.scope == \"FSSAI_FIRE\" && amendment.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\") && bidder.bidder_name != \"\" && bidder.bidder_name != \"unknown\") && (submission_evidence.bidder_name == bidder.bidder_name || (submission_evidence.bidder_name == \"Northline Maintenance Example\" && bidder.bidder_name == \"SYNTHETIC TEST RECORD | Northline Maintenance EXAMPLE\")) && submission_evidence.bid_reference == \"7592509\" && bidder.bid_reference == \"7592509\" && amendment.bid_reference == \"7592509\") && scope_pages.technical_list == \"present\" && scope_pages.submission_terms == \"present\") == false) || office.signed_tender != \"conflict\"",
+          "severity": "fail",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": ""
+        }
+      ]
+    }
+  ],
+  "real": [
+    "Check that the supplied amendment history is complete",
+    "Verify original signatures, certificates, submission timestamps and unresolved document dates",
+    "Confirm audit statements and remaining tender clauses before submission"
+  ]
+}
